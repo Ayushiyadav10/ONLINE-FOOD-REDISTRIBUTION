@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SustainShare — NGO Dashboard</title>
+
+  <!-- Leaflet -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { page: '#121212', accent: '#BB86FC' },
+          fontFamily: { sans: ['Inter','system-ui'] }
+        }
+      }
+    }
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+
+<body class="bg-[#121212] text-white font-sans">
+
+<!-- HEADER -->
+<header class="border-b border-white/10">
+  <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+    <div>
+      <h1 class="font-bold text-lg">SustainShare</h1>
+      <p class="text-xs text-white/60">NGO Dashboard</p>
+    </div>
+
+    <div class="flex items-center gap-3">
+      <button id="role-donor-2" class="px-3 py-1 rounded-md btn-outline">Donor</button>
+      <button id="role-ngo-2" class="px-3 py-1 rounded-md btn-primary">NGO</button>
+      <button id="logout-btn" class="btn-outline">Logout</button>
+    </div>
+  </div>
+</header>
+
+<!-- MAIN -->
+<main class="max-w-7xl mx-auto px-6 py-8 grid lg:grid-cols-4 gap-6">
+
+  <!-- SIDEBAR -->
+  <aside class="space-y-4">
+    <div class="bg-white/5 p-4 rounded-lg">
+      <h3 class="text-sm font-semibold mb-3">Quick Stats</h3>
+
+      <div class="space-y-2">
+        <div>
+          <p class="text-xs text-white/60">Total Listings</p>
+          <p id="stat-total" class="text-lg font-bold">0</p>
+        </div>
+
+        <div>
+          <p class="text-xs text-white/60">Pending</p>
+          <p id="stat-pending" class="text-yellow-400 font-bold">0</p>
+        </div>
+
+        <div>
+          <p class="text-xs text-white/60">Completed</p>
+          <p id="stat-completed" class="text-green-400 font-bold">0</p>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- CONTENT -->
+  <section class="lg:col-span-3 space-y-6">
+
+    <!-- FILTER + ACTION -->
+    <div class="flex justify-between items-center">
+      <select id="status-filter"
+  class="bg-[#1f1f1f] text-white border border-white/20 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-accent">
+  <option value="All">All</option>
+  <option value="Pending">Pending</option>
+  <option value="Accepted">Accepted</option>
+  <option value="Completed">Completed</option>
+</select>
+
+      <button onclick="loadNgoListings()" class="btn-outline">
+        Refresh
+      </button>
+    </div>
+
+    <!-- FOOD LISTINGS -->
+    <div class="bg-white/5 p-6 rounded-xl">
+      <h3 class="font-semibold mb-4">Available Food Listings</h3>
+      <div id="ngo-listings" class="space-y-3"></div>
+    </div>
+
+    <!-- MAP -->
+    <div class="bg-white/5 p-6 rounded-xl">
+      <h3 class="font-semibold mb-4">Nearby Donors Map</h3>
+      <div id="ngo-map" class="w-full rounded-lg" style="height: 400px;"></div>
+    </div>
+
+    <!-- ACTIVITY -->
+    <div class="bg-white/5 p-6 rounded-xl">
+      <h3 class="font-semibold mb-4">Recent Activity</h3>
+      <div id="activity-log" class="text-sm text-white/60 space-y-2">
+        <p>No activity yet</p>
+      </div>
+    </div>
+
+  </section>
+</main>
+
+<footer class="text-center text-white/50 py-4 border-t border-white/10">
+  © 2025 SustainShare
+</footer>
+
+<script src="js/dashboard.js"></script>
+
+</body>
+</html>

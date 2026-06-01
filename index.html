@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SustainShare — Real-time Food Donation & Redistribution</title>
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CDN + small theme extension -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { page: '#121212', accent: '#BB86FC' },
+          fontFamily: { sans: ['Inter', 'ui-sans-serif', 'system-ui'] },
+          boxShadow: { 'card-lg': '0 12px 30px rgba(0,0,0,0.6)' }
+        }
+      }
+    }
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Page CSS -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body class="min-h-screen antialiased text-white">
+
+  <!-- Skip link for screen reader / keyboard users -->
+  <a href="#main" class="sr-only focus:not-sr-only focus:block absolute left-4 top-4 z-50 px-3 py-2 rounded bg-white/6 text-white">Skip to content</a>
+
+  <div class="min-h-screen flex flex-col">
+
+    <!-- NAV -->
+    <header class="z-40">
+      <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" aria-label="Primary navigation">
+        <div class="flex items-center justify-between h-20">
+          <!-- Brand -->
+          <a href="#" class="inline-flex items-center gap-3 focus-ring" aria-label="SustainShare homepage">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="rounded-full bg-white/6 p-1">
+              <circle cx="12" cy="12" r="9" stroke="white" stroke-opacity="0.08" stroke-width="1"></circle>
+              <path d="M6 14c1.5-3 4.5-6 10-6" stroke="url(#grad)" stroke-width="1.5" stroke-linecap="round" />
+              <defs><linearGradient id="grad" x1="0" x2="1"><stop offset="0" stop-color="#BB86FC"/><stop offset="1" stop-color="#8C6BFF"/></linearGradient></defs>
+            </svg>
+            <div class="text-left">
+              <span class="text-sm font-semibold leading-4">SustainShare</span>
+              <span class="block text-xs text-white/60 -mt-0.5">Food Redistribution Platform</span>
+            </div>
+          </a>
+
+          <!-- Desktop nav -->
+          <div class="hidden md:flex md:items-center md:space-x-6">
+            <a href="#main" class="text-sm font-medium nav-link">Home</a>
+            <a href="#need" class="text-sm font-medium nav-link">Need</a>
+            <a href="#features" class="text-sm font-medium nav-link">Features</a>
+            <a href="#contact" class="text-sm font-medium nav-link">Contact</a>
+          </div>
+
+          <!-- Right actions -->
+          <div class="hidden md:flex items-center gap-4">
+            <button id="quick-signup" class="text-sm font-medium btn-secondary">Sign up</button>
+            <button id="quick-login" class="text-sm font-medium btn-outline">Login</button>
+          </div>
+
+          <!-- Mobile menu button -->
+          <div class="md:hidden flex items-center">
+            <button id="mobile-menu-button" class="inline-flex items-center justify-center p-2 rounded-md focus-ring" aria-controls="mobile-menu" aria-expanded="false" aria-label="Toggle navigation menu">
+              <svg id="icon-open" class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3 6h18M3 12h18M3 18h18"/></svg>
+              <svg id="icon-close" class="h-6 w-6 hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="md:hidden" hidden>
+          <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+            <a href="#main" class="block px-3 py-2 rounded-md text-base font-medium nav-link">Home</a>
+            <a href="#need" class="block px-3 py-2 rounded-md text-base font-medium nav-link">Need</a>
+            <a href="#features" class="block px-3 py-2 rounded-md text-base font-medium nav-link">Features</a>
+            <a href="#contact" class="block px-3 py-2 rounded-md text-base font-medium nav-link">Contact</a>
+
+            <div class="mt-2 border-t border-white/6 pt-3 px-3">
+              <button id="mobile-signup" class="w-full py-2 rounded-md btn-secondary">Sign up</button>
+              <button id="mobile-login" class="w-full mt-2 py-2 rounded-md btn-outline">Login</button>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <!-- HERO -->
+    <main id="main" class="flex-1">
+      <section class="hero-bg min-h-[68vh] md:min-h-[78vh] flex items-center" role="region" aria-label="Hero: Project overview">
+        <div class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 md:grid-cols-2 items-center gap-10">
+            <!-- Left content -->
+            <div class="py-12 md:py-20">
+              <p class="inline-flex items-center text-sm font-medium text-white/70 rounded-full px-3 py-1 mb-4 bg-white/2 w-max">
+                <span class="h-2 w-2 rounded-full mr-2" style="background: linear-gradient(90deg,#BB86FC,#8C6BFF)"></span>
+                Sustainable · Community · Impact
+              </p>
+
+              <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight tracking-tight">
+                Real-time Food Donation & Redistribution
+              </h1>
+
+              <p class="mt-6 text-lg text-white/70 max-w-xl">
+                Large amounts of edible food are wasted daily while many remain food insecure.
+                SustainShare connects donors and NGOs in real time to coordinate pickups, reduce waste, and deliver meals where they are needed most.
+              </p>
+
+              <div class="mt-8 flex flex-wrap gap-4">
+                <a href="#get-started" class="inline-flex items-center gap-3 btn-primary">Donate Food</a>
+                <a href="#need" class="inline-flex items-center gap-2 btn-secondary">Why this matters</a>
+              </div>
+
+              <p class="mt-6 text-xs text-white/40 max-w-prose">
+                Keyboard friendly · high contrast · role-based access (Donor / NGO / Admin).
+              </p>
+            </div>
+
+            <!-- Right: hero image of food distribution (needy receiving food & NGO volunteers) -->
+            <div class="rounded-2xl overflow-hidden shadow-card-lg ring-1 ring-white/6" role="img" aria-label="Volunteers distributing food to community members">
+              <!-- Food distribution photo (Unsplash). Replace with local asset if desired: assets/images/hero-main.jpg -->
+              <img
+                src="https://plus.unsplash.com/premium_photo-1663040178972-ee1d45d33899?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                alt="Volunteers distributing food to community members who receive meals with gratitude"
+                class="object-cover w-full h-80 md:h-[420px] hero-img"
+                tabindex="0"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA: Access Dashboards (Option 3) -->
+      <section id="get-started" class="py-14">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h2 class="text-2xl font-bold">Access Dashboards</h2>
+          <p class="mt-2 text-white/70">If you're new, please sign up. Otherwise log in to access the Donor or NGO dashboard.</p>
+
+          <div class="mt-6 flex justify-center gap-4">
+            <button data-role="donor" class="open-auth-modal btn-primary">Go to Donor Dashboard</button>
+            <button data-role="ngo" class="open-auth-modal btn-outline">Go to NGO Dashboard</button>
+          </div>
+
+          <p class="mt-4 text-xs text-white/40">Your dashboard access will be secured. This demo uses client-side routing — replace with real auth in production.</p>
+        </div>
+      </section>
+
+      <!-- NEED OF THE SITE -->
+      <section id="need" class="py-14">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 class="text-2xl font-bold">Need of the Site</h2>
+          <p class="mt-2 text-white/70 max-w-2xl">Why this platform matters — bridging surplus food sources with communities in real time.</p>
+
+          <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <article tabindex="0" role="button" class="playcard rounded-xl p-6 bg-white/3 ring-1 ring-white/6" aria-labelledby="n1" aria-pressed="false">
+              <h3 id="n1" class="font-semibold">Real-time Matching</h3>
+              <p class="mt-2 text-sm text-white/70">Match donors with nearby NGOs using location data for faster pickups.</p>
+            </article>
+
+            <article tabindex="0" role="button" class="playcard rounded-xl p-6 bg-white/3 ring-1 ring-white/6" aria-labelledby="n2" aria-pressed="false">
+              <h3 id="n2" class="font-semibold">Notifications & Alerts</h3>
+              <p class="mt-2 text-sm text-white/70">Instant push/SMS/email notifications to coordinate volunteers and pickups.</p>
+            </article>
+
+            <article tabindex="0" role="button" class="playcard rounded-xl p-6 bg-white/3 ring-1 ring-white/6" aria-labelledby="n3" aria-pressed="false">
+              <h3 id="n3" class="font-semibold">Role-based Dashboards</h3>
+              <p class="mt-2 text-sm text-white/70">Donor / NGO / Admin dashboards for listing, tracking, and reporting.</p>
+            </article>
+
+            <article tabindex="0" role="button" class="playcard rounded-xl p-6 bg-white/3 ring-1 ring-white/6" aria-labelledby="n4" aria-pressed="false">
+              <h3 id="n4" class="font-semibold">Transparency & Reporting</h3>
+              <p class="mt-2 text-sm text-white/70">Pickup confirmations, audit trails, and donation reports for trust and compliance.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- PLATFORM FEATURES -->
+      <section id="features" class="py-14 border-t border-white/6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 class="text-2xl font-bold">Platform Features</h2>
+          <p class="mt-2 text-white/70 max-w-3xl">Location matching, live status updates, analytics, and secure pickup management — designed for low-friction operations.</p>
+
+          <div class="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <article tabindex="0" class="platform-card rounded-xl p-6 bg-white/3 ring-1 ring-white/6" aria-labelledby="f1">
+              <h3 id="f1" class="font-semibold">Location-based matching</h3>
+              <p class="mt-2 text-sm text-white/70">Smart routing to minimize travel & time-to-pickup.</p>
+            </article>
+
+            <article tabindex="0" class="platform-card rounded-xl p-6 bg-white/3 ring-1 ring-white/6" aria-labelledby="f2">
+              <h3 id="f2" class="font-semibold">Analytics & Impact</h3>
+              <p class="mt-2 text-sm text-white/70">Measure meals redistributed & waste reduced over time.</p>
+            </article>
+
+            <article tabindex="0" class="platform-card rounded-xl p-6 bg-white/3 ring-1 ring-white/6" aria-labelledby="f3">
+              <h3 id="f3" class="font-semibold">Secure Verification</h3>
+              <p class="mt-2 text-sm text-white/70">Pickup confirmations and verified partners for trusted distribution.</p>
+            </article>
+
+            <article tabindex="0" class="platform-card rounded-xl p-6 bg-white/3 ring-1 ring-white/6" aria-labelledby="f4">
+              <h3 id="f4" class="font-semibold">Volunteer Coordination</h3>
+              <p class="mt-2 text-sm text-white/70">Enable volunteers to accept pickups and track completion.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA (redundant) -->
+      <section class="py-10">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <div class="rounded-xl p-6 bg-white/3 ring-1 ring-white/6 inline-block">
+            <h3 class="text-lg font-semibold">New here?</h3>
+            <p class="mt-1 text-white/70">Sign up to create an account for Donor or NGO access.</p>
+            <div class="mt-4 flex gap-3 justify-center">
+              <button id="cta-signup" class="btn-primary">Sign up</button>
+              <button id="cta-login" class="btn-outline">Login</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT / FOOTER -->
+      <section id="contact" class="py-10 border-t border-white/6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4">
+          <div>
+            <h4 class="font-semibold">Contact</h4>
+            <p class="text-white/70 text-sm">Email: research@sustainshare.org • Phone: +91 99999 99999</p>
+          </div>
+          <div class="text-sm text-white/60">© <time datetime="2025">2025</time> SustainShare. All rights reserved.</div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- AUTH MODAL (login/signup) -->
+  <div id="auth-modal-backdrop" class="fixed inset-0 z-50 hidden modal-backdrop flex items-center justify-center px-4">
+    <div id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-title" class="modal max-w-lg w-full p-6">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <h2 id="auth-title" class="text-xl font-bold">Sign in or create an account</h2>
+          <p id="auth-sub" class="mt-1 text-sm text-white/70">Choose whether you're a Donor or an NGO and proceed.</p>
+        </div>
+        <button id="auth-close" class="text-white/60 hover:text-white focus-ring" aria-label="Close dialog">&times;</button>
+      </div>
+
+      <!-- Mode toggle -->
+      <div class="mt-4 flex gap-3">
+        <button id="mode-login" class="flex-1 py-2 rounded-md bg-white/3 font-semibold">Login</button>
+        <button id="mode-signup" class="flex-1 py-2 rounded-md bg-white/6 font-semibold">Sign up</button>
+      </div>
+
+      <!-- Role selection (Donor / NGO) -->
+      <fieldset class="mt-4">
+        <legend class="sr-only">Select role</legend>
+        <div class="flex gap-3">
+          <label class="flex-1">
+            <input type="radio" name="auth-role" value="donor" checked class="sr-only" />
+            <div class="role-option p-3 rounded-lg bg-white/4 text-center" data-role="donor" tabindex="0">Donor</div>
+          </label>
+          <label class="flex-1">
+            <input type="radio" name="auth-role" value="ngo" class="sr-only" />
+            <div class="role-option p-3 rounded-lg bg-white/4 text-center" data-role="ngo" tabindex="0">NGO</div>
+          </label>
+        </div>
+      </fieldset>
+
+      <!-- Forms -->
+      <div id="auth-forms" class="mt-5">
+        <!-- Login -->
+        <form id="login-form" class="space-y-3" novalidate>
+          <label class="block text-sm">
+            <span class="text-white/70">Email</span>
+            <input type="email" id="login-email" required class="input-field mt-1 block w-full rounded-md px-3 py-2 focus:ring-accent focus:outline-none" placeholder="you@example.org" />
+          </label>
+          <label class="block text-sm">
+            <span class="text-white/70">Password</span>
+            <input type="password" id="login-password" required class="input-field mt-1 block w-full rounded-md px-3 py-2 focus:ring-accent focus:outline-none" placeholder="••••••••" />
+          </label>
+
+          <div class="flex items-center justify-between gap-3">
+            <label class="flex items-center gap-2 text-sm text-white/70">
+              <input type="checkbox" id="remember" class="h-4 w-4" />
+              Remember me
+            </label>
+
+            <div class="flex items-center gap-2">
+              <!-- NEW: quick switch to signup -->
+              <span class="text-sm text-white/70">Don't have an account?</span>
+              <button type="button" id="switch-to-signup" class="text-sm font-medium btn-outline">Sign up</button>
+              <button type="submit" class="btn-primary">Login & Go</button>
+            </div>
+          </div>
+        </form>
+
+        <!-- Signup -->
+        <form id="signup-form" class="space-y-3 hidden" novalidate>
+          <label class="block text-sm">
+            <span class="text-white/70">Full name</span>
+            <input type="text" id="signup-name" required class="input-field mt-1 block w-full rounded-md px-3 py-2 focus:ring-accent focus:outline-none" placeholder="Your name" />
+          </label>
+          <label class="block text-sm">
+            <span class="text-white/70">Email</span>
+            <input type="email" id="signup-email" required class="input-field mt-1 block w-full rounded-md px-3 py-2 focus:ring-accent focus:outline-none" placeholder="you@example.org" />
+          </label>
+          <label class="block text-sm">
+            <span class="text-white/70">Password</span>
+            <input type="password" id="signup-password" required class="input-field mt-1 block w-full rounded-md px-3 py-2 focus:ring-accent focus:outline-none" placeholder="Choose a strong password" />
+          </label>
+
+          <div class="flex items-center justify-between gap-3">
+            <div class="text-sm text-white/70">Already have an account?</div>
+
+            <div class="flex items-center gap-2">
+              <!-- NEW: quick switch to login -->
+              <button type="button" id="switch-to-login" class="text-sm font-medium btn-outline">Login</button>
+              <button type="submit" class="btn-primary">Create account & Go</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/6 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col md:flex-row items-center justify-between gap-4">
+      <p class="text-sm text-white/60">© 2025 SustainShare. All rights reserved.</p>
+      <div class="flex items-center gap-4">
+        <a href="#" class="text-sm text-white/60 hover:text-accent">Privacy</a>
+        <a href="#" class="text-sm text-white/60 hover:text-accent">Terms</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Page JS -->
+  <script src="js/script.js" defer></script>
+</body>
+</html>
